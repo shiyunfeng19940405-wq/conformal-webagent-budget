@@ -4,3 +4,4 @@ models/
 outputs/
 *.log
 .DS_Store
+.mimosa/
