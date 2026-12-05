@@ -1,0 +1,18 @@
+{
+  "note": "原始文件 SHA256 已核对；统一数据包含七划分。GPU 下载及构建只读取 train/valid，不使用 test_web 训练或调参。",
+  "candidates": {
+    "train.jsonl":  {"size": 8072962405, "sha256": "e975150c4fe478d77696d38eb19c3d3f75ac33065da14865aa669e2b2f685618"},
+    "valid.jsonl":  {"size": 599938025,  "sha256": "c09d787690aa75c4106d84557a834dfab45eff356c8f3ac0544f8aa47cd3f645"},
+    "test_web.jsonl": {"size": 1637650641, "sha256": "83f22a84fe4cc3a90c931557c396911edcc67f5e29e74d1d586b4b8882ab41ee", "gpu_build_or_training": false, "reason": "统一原始数据保留此划分，GPU 主配方不读取"}
+  },
+  "csv": {
+    "data_train.csv": {"size": 105516455, "sha256": "23362d6018f9dfa0d3420eafb78ccfb1246331be70d4d8ca2fd11a1e990df955"},
+    "data_valid.csv":  {"size": 9174823,  "sha256": "6a47cf632dd1647d3f70c50c630d58eec531cd5e39b3baef9feded2a2864cb7e"}
+  },
+  "splits.json": {"size": 38210},
+  "reference_turn_counts": {
+    "train_pool_turns": 19713, "train_pool_pos": 15805,
+    "valid_pool_turns": 1663,  "valid_pool_pos": 1301,
+    "valid_element_in_pool": 1308, "valid_element_no_pos": 83
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "seed": 20260901,
+  "model_id": "Qwen/Qwen3.5-9B",
+  "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "model_type": "qwen3_5",
+  "model_local_dir": "./models/Qwen3.5-9B",
+  "model_download_cmd": "python download_model.py --out ./models/Qwen3.5-9B",
+  "template": "qwen35-official-chat-nonthinking-binary-v1",
+  "runtime_versions": {"transformers": "5.18.0", "peft": "0.21.2", "bitsandbytes": "0.50.2"},
+  "input": {"enable_thinking": false, "min_image_tokens": 64, "max_image_tokens": 512, "max_prompt_tokens": 4096, "score_batch_size": 2},
+  "attention_implementation": "sdpa",
+  "quantization": "4-bit nf4 bf16 compute, bnb",
+  "quantization_skip_modules": ["model.visual", "lm_head"],
+  "lora": {"r": 16, "alpha": 32, "dropout": 0.05, "target_modules": "model\\.language_model\\.layers\\.\\d+\\.(?:self_attn\\.(?:q_proj|k_proj|v_proj|o_proj)|linear_attn\\.(?:in_proj_qkv|in_proj_z|in_proj_b|in_proj_a|out_proj)|mlp\\.(?:gate_proj|up_proj|down_proj))"},
+  "train": {"demos": 300, "candidates_per_step": 8, "hard_negatives": 3, "epochs": 1, "lr": 5e-5, "warmup_ratio": 0.03, "grad_clip": 10, "max_turns": null},
+  "eval": {"split": "valid", "k_grid": [1, 2, 3, 5, 10, 20, 50], "primary_k": 50, "pool": "full"},
+  "gate": {"metric": "cond_mrr@50_delta_pp_vs_baseline", "pass_delta_pp": 5.0, "alt_pass_auc": 0.75},
+  "data": {"repo_candidates": "McGill-NLP/WebLINX-full", "repo_meta": "McGill-NLP/WebLINX", "splits": ["train", "valid"]},
+  "discipline": "2026-10-02 作者选定 Qwen3.5-9B。v3.6 修复复核：train 拟合 / valid 评价既定配置；valid 曾用于开发，非全新盲测；GPU 不加载 test_web。先完成真实截图的 preflight 再训练；阈值和结论只由本次新产物给出，旧分数与旧 adapter 不复用。"
+}
